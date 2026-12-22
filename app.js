@@ -47,7 +47,8 @@ const pagePath = location.pathname.toLowerCase();
 const isLeaguePage = pagePath.endsWith("league.html") || pagePath.endsWith("league-scoreboard.html");
 const isDarktidePage = pagePath.endsWith("darktide.html") || pagePath.endsWith("darktide-scoreboard.html");
 const isMinecraftPage = pagePath.endsWith("minecraft.html") || pagePath.endsWith("minecraft-scoreboard.html");
-const isSpectator = pagePath.endsWith("scoreboard.html") || pagePath.endsWith("league-scoreboard.html") || pagePath.endsWith("darktide-scoreboard.html") || pagePath.endsWith("minecraft-scoreboard.html");
+const isPointsPage = pagePath.endsWith("points.html");
+const isSpectator = pagePath.endsWith("scoreboard.html") || pagePath.endsWith("league-scoreboard.html") || pagePath.endsWith("darktide-scoreboard.html") || pagePath.endsWith("minecraft-scoreboard.html") || isPointsPage;
 let firebaseReady = false;
 let setFirebaseValue = null;
 let remoteUpdateInProgress = false;
@@ -874,6 +875,50 @@ function renderMinecraftResults() {
     }).join("");
 }
 
+function pointsForPlacement(place) {
+  const numericPlace = Number(place);
+  return Number.isInteger(numericPlace) && numericPlace >= 1 && numericPlace <= 4 ? 5 - numericPlace : 0;
+}
+
+function darktidePoints(player) {
+  const eliminatedAt = state.darktide.eliminationOrder.indexOf(player);
+  if (eliminatedAt >= 0) return 5 - (state.players.length - eliminatedAt);
+  if (state.darktide.eliminationOrder.length === state.players.length - 1) return 4;
+  return 0;
+}
+
+function renderPoints() {
+  if (!isPointsPage) return;
+  const target = document.getElementById("points-table-body");
+  if (!target) return;
+
+  const rows = state.players.map(player => {
+    const points = {
+      prelims: player === state.prelimWinner ? 1 : 0,
+      league: pointsForPlacement(state.league.placements[player]),
+      darktide: darktidePoints(player),
+      minecraft: pointsForPlacement(state.minecraft.placements[player])
+    };
+    return { player, points, total: Object.values(points).reduce((sum, score) => sum + score, 0) };
+  }).sort((a, b) => b.total - a.total || state.players.indexOf(a.player) - state.players.indexOf(b.player));
+
+  let rank = 0;
+  let previousTotal = null;
+  target.innerHTML = rows.map((row, index) => {
+    if (row.total !== previousTotal) rank = index + 1;
+    previousTotal = row.total;
+    return `<tr>
+      <td class="points-rank">${rank}</td>
+      <th scope="row">${escapeHtml(row.player)}</th>
+      <td>${row.points.prelims}</td>
+      <td>${row.points.league}</td>
+      <td>${row.points.darktide}</td>
+      <td>${row.points.minecraft}</td>
+      <td class="points-total">${row.total}</td>
+    </tr>`;
+  }).join("");
+}
+
 function renderMinecraft() {
   if (!isMinecraftPage) return;
   const seedField = document.getElementById("minecraft-seed");
@@ -984,6 +1029,10 @@ function renderDarktide() {
 }
 
 function render() {
+  if (isPointsPage) {
+    renderPoints();
+    return;
+  }
   if (isLeaguePage) {
     renderLeague();
     return;

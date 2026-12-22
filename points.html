@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111518">
+    <title>Point Board | Live Results</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="scoreboard.html">
+        <span class="brand-title">Christmas Games</span>
+        <span class="brand-subtitle">A family tournament</span>
+      </a>
+      <nav>
+        <a href="scoreboard.html">Prelims</a>
+        <a href="league-scoreboard.html">League of Legends</a>
+        <a href="darktide-scoreboard.html">Darktide</a>
+        <a href="minecraft-scoreboard.html">Minecraft</a>
+        <span class="current-page">Point Board</span>
+      </nav>
+    </header>
+
+    <main class="league-shell">
+      <section class="league-intro">
+        <p class="league-kicker">EVENT STANDINGS</p>
+        <h1>Point Board</h1>
+        <p>Current points across all tracked games.</p>
+      </section>
+
+      <p id="connection-status" class="connection-status" role="status"></p>
+
+      <section class="point-board-panel" aria-labelledby="points-heading">
+        <div class="league-section-heading">
+          <div>
+            <p class="league-kicker">LIVE TOTALS</p>
+            <h2 id="points-heading">Tournament standings</h2>
+          </div>
+        </div>
+        <div class="point-table-scroll">
+          <table class="point-table">
+            <caption class="sr-only">Current tournament points by competitor and game</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Competitor</th>
+                <th scope="col">Prelims</th>
+                <th scope="col">League</th>
+                <th scope="col">Darktide</th>
+                <th scope="col">Minecraft</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody id="points-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="point-board-note">Prelims awards one point to its winner; category wins do not count toward the event total. The other games award 4 · 3 · 2 · 1 points by placement. Points appear as results are determined; a zero means no points have been awarded for that game yet.</p>
+      <footer class="site-footer">Byson · Casey · Zulu · Scrib</footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
