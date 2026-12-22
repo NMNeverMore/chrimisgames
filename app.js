@@ -908,13 +908,13 @@ function renderPoints() {
     if (row.total !== previousTotal) rank = index + 1;
     previousTotal = row.total;
     return `<tr>
-      <td class="points-rank">${rank}</td>
-      <th scope="row">${escapeHtml(row.player)}</th>
-      <td>${row.points.prelims}</td>
-      <td>${row.points.league}</td>
-      <td>${row.points.darktide}</td>
-      <td>${row.points.minecraft}</td>
-      <td class="points-total">${row.total}</td>
+      <td class="points-rank" data-label="Rank">${rank}</td>
+      <th scope="row" data-label="Competitor">${escapeHtml(row.player)}</th>
+      <td data-label="Prelims">${row.points.prelims}</td>
+      <td data-label="League">${row.points.league}</td>
+      <td data-label="Darktide">${row.points.darktide}</td>
+      <td data-label="Minecraft">${row.points.minecraft}</td>
+      <td class="points-total" data-label="Total">${row.total}</td>
     </tr>`;
   }).join("");
 }

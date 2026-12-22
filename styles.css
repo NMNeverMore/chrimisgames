@@ -161,9 +161,7 @@ h1 {
 
 @media (max-width: 600px) {
   .site-header { min-height: 62px; flex-wrap: wrap; gap: 9px; padding: 9px 16px; }
-  nav { width: 100%; justify-content: flex-start; gap: 14px; overflow-x: auto; padding-bottom: 3px; font-size: 10px; white-space: nowrap; }
-  nav { scrollbar-width: none; }
-  nav::-webkit-scrollbar { display: none; }
+  nav { width: 100%; justify-content: flex-start; flex-wrap: wrap; column-gap: 16px; row-gap: 8px; overflow: visible; font-size: 10px; white-space: nowrap; }
   .page-shell { width: calc(100% - 30px); }
   .intro { padding: 35px 0 20px; }
   .scorecard { padding: 16px 14px 3px; }
@@ -512,6 +510,45 @@ h1 {
 
 @media (max-width: 600px) {
   .point-board-panel { padding: 14px 12px 4px; }
-  .point-table { min-width: 600px; }
-  .point-table th, .point-table td { padding: 10px 7px; }
+  .point-table-scroll { overflow: visible; }
+  .point-table { display: block; min-width: 0; }
+  .point-table thead { display: none; }
+  .point-table tbody { display: grid; gap: 10px; }
+  .point-table tbody tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #151a1c;
+  }
+  .point-table tbody th, .point-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 7px 0;
+    border: 0;
+  }
+  .point-table tbody th {
+    grid-column: 1 / -1;
+    padding-right: 55px;
+    font-size: 13px;
+  }
+  .point-table tbody td::before, .point-table tbody th::before {
+    color: var(--muted);
+    content: attr(data-label);
+    font-size: 9px;
+    font-weight: 400;
+  }
+  .point-table tbody td.points-rank {
+    position: absolute;
+    top: 8px;
+    right: 11px;
+    justify-content: end;
+    gap: 5px;
+    padding: 7px 0;
+  }
+  .point-table tbody td.points-total { grid-column: 1 / -1; border-top: 1px solid #ffffff0d; }
 }
