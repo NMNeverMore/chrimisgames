@@ -47,8 +47,9 @@ const pagePath = location.pathname.toLowerCase();
 const isLeaguePage = pagePath.endsWith("league.html") || pagePath.endsWith("league-scoreboard.html");
 const isDarktidePage = pagePath.endsWith("darktide.html") || pagePath.endsWith("darktide-scoreboard.html");
 const isMinecraftPage = pagePath.endsWith("minecraft.html") || pagePath.endsWith("minecraft-scoreboard.html");
-const isPointsPage = pagePath.endsWith("points.html");
-const isSpectator = pagePath.endsWith("scoreboard.html") || pagePath.endsWith("league-scoreboard.html") || pagePath.endsWith("darktide-scoreboard.html") || pagePath.endsWith("minecraft-scoreboard.html") || isPointsPage;
+const isPointsPage = pagePath.endsWith("points.html") || pagePath.endsWith("points-editor.html");
+const isSpectator = pagePath.endsWith("scoreboard.html") || pagePath.endsWith("league-scoreboard.html") || pagePath.endsWith("darktide-scoreboard.html") || pagePath.endsWith("minecraft-scoreboard.html") || pagePath.endsWith("points.html");
+const isReadOnlyPage = isSpectator || pagePath.endsWith("points-editor.html");
 let firebaseReady = false;
 let setFirebaseValue = null;
 let remoteUpdateInProgress = false;
@@ -175,7 +176,7 @@ async function connectFirebase() {
             return;
           }
         }
-        if (!isSpectator) {
+        if (!isReadOnlyPage) {
           setFirebaseValue(state).catch(error => {
             showStatus(`Could not initialize live results: ${error.message}`, "error");
           });
