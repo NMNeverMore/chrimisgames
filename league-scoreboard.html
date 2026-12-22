@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111518">
+    <title>League of Legends | Live Results</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="scoreboard.html">
+        <span class="brand-title">Christmas Games</span>
+        <span class="brand-subtitle">A family tournament</span>
+      </a>
+      <nav>
+        <a href="scoreboard.html">Prelims</a>
+        <span class="current-page">League of Legends</span>
+        <a href="darktide-scoreboard.html">Darktide</a>
+        <a href="minecraft-scoreboard.html">Minecraft</a>
+      </nav>
+    </header>
+
+    <main class="league-shell">
+      <section class="league-intro">
+        <p class="league-kicker">GAME 02 · ULTIMATE BRAVERY</p>
+        <h1>League of Legends</h1>
+        <p>Follow the current match, bracket, and champion bans.</p>
+      </section>
+
+      <p id="connection-status" class="connection-status" role="status"></p>
+
+      <section id="current-match" class="current-match" aria-live="polite"></section>
+
+      <section class="league-bracket-section">
+        <div class="league-section-heading">
+          <div>
+            <p class="league-kicker">TOURNAMENT</p>
+            <h2>Bracket</h2>
+          </div>
+        </div>
+        <div id="league-bracket"></div>
+      </section>
+
+      <div class="league-bottom-grid">
+        <section>
+          <p class="league-kicker">TOURNAMENT-WIDE</p>
+          <h2>Champion bans</h2>
+          <p class="league-muted">A champion won with is banned only for that player, through every bracket.</p>
+          <div id="league-bans" class="league-bans"></div>
+        </section>
+        <section>
+          <p class="league-kicker">FINAL RESULT</p>
+          <h2>Placements</h2>
+          <p class="league-muted">League event points: 1st 4 · 2nd 3 · 3rd 2 · 4th 1.</p>
+          <div id="league-results" class="league-results"></div>
+        </section>
+      </div>
+      <footer class="site-footer">Byson · Casey · Zulu · Scrib</footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

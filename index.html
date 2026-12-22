@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>Prelims | Christmas Games</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-title">Christmas Games</span>
+        <span class="brand-subtitle">A family tournament</span>
+      </a>
+      <nav>
+        <span class="current-page">Prelims</span>
+        <a href="league.html">League of Legends</a>
+        <a href="darktide.html">Darktide</a>
+        <a href="minecraft.html">Minecraft</a>
+        <a href="scoreboard.html">Scoreboard</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="kicker">PRELIMS <span>/</span> HUMAN BENCHMARK</p>
+        <h1>Preliminary rounds</h1>
+        <p class="intro-copy">Record each category winner. The competitor with the most category wins takes the prelim and earns one event point.</p>
+      </section>
+
+      <p id="connection-status" class="connection-status" role="status"></p>
+
+      <section class="scorecard" aria-labelledby="categories-heading">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">CATEGORY RESULTS</p>
+            <h2 id="categories-heading">Human Benchmark</h2>
+          </div>
+          <p class="section-note">One winner per category</p>
+        </div>
+        <div id="category-list" class="category-list"></div>
+      </section>
+
+      <section class="results-grid" aria-label="Prelim standings and result">
+        <div class="tallies">
+          <p class="kicker">PRELIM STANDINGS</p>
+          <h2>Category wins</h2>
+          <div id="category-tally"></div>
+        </div>
+        <div id="prelim-outcome" class="outcome" aria-live="polite"></div>
+      </section>
+
+      <p class="point-note">Category wins determine the prelim winner; they are not added to event points. The winner receives exactly one event point and chooses the event order on Discord.</p>
+      <footer class="site-footer">Byson · Casey · Zulu · Scrib</footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

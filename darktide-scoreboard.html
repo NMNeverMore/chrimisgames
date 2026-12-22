@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111518">
+    <title>Darktide | Live Results</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="scoreboard.html">
+        <span class="brand-title">Christmas Games</span>
+        <span class="brand-subtitle">A family tournament</span>
+      </a>
+      <nav>
+        <a href="scoreboard.html">Prelims</a>
+        <a href="league-scoreboard.html">League of Legends</a>
+        <a href="minecraft-scoreboard.html">Minecraft</a>
+        <span class="current-page">Darktide</span>
+      </nav>
+    </header>
+
+    <main class="league-shell">
+      <section class="league-intro">
+        <p class="league-kicker">GAME 03 · SOLO YOLO</p>
+        <h1>Darktide</h1>
+        <p>Follow the elimination order and see who survives to the end.</p>
+      </section>
+
+      <p id="connection-status" class="connection-status" role="status"></p>
+
+      <section class="darktide-active-panel">
+        <div class="league-section-heading">
+          <div>
+            <p class="league-kicker">IN THE RUN</p>
+            <h2>Still standing</h2>
+          </div>
+        </div>
+        <div id="darktide-active" class="survivor-list"></div>
+      </section>
+
+      <div class="darktide-bottom-grid">
+        <section>
+          <p class="league-kicker">RUN ORDER</p>
+          <h2>Eliminations</h2>
+          <div id="darktide-order" class="darktide-order"></div>
+        </section>
+        <section>
+          <p class="league-kicker">4 · 3 · 2 · 1 POINTS</p>
+          <h2>Placements</h2>
+          <div id="darktide-results" class="darktide-results"></div>
+        </section>
+      </div>
+      <footer class="site-footer">Byson · Casey · Zulu · Scrib</footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

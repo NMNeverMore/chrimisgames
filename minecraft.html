@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111518">
+    <title>Minecraft | Christmas Games</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-title">Christmas Games</span>
+        <span class="brand-subtitle">A family tournament</span>
+      </a>
+      <nav>
+        <a href="index.html">Prelims</a>
+        <a href="league.html">League of Legends</a>
+        <a href="darktide.html">Darktide</a>
+        <span class="current-page">Minecraft</span>
+        <a href="minecraft-scoreboard.html">Scoreboard</a>
+      </nav>
+    </header>
+
+    <main class="league-shell">
+      <section class="league-intro">
+        <p class="league-kicker">GAME 04 · CHRISTMAS ANCIENT</p>
+        <h1>Minecraft</h1>
+        <p>Race to mine and collect naturally generated Ancient Debris. Each 1v1 match has a 30-minute limit; if time runs out, compare progress to decide the result.</p>
+      </section>
+
+      <p id="connection-status" class="connection-status" role="status"></p>
+
+      <section class="minecraft-seed-panel">
+        <div>
+          <p class="league-kicker">WORLD SEED</p>
+          <h2>Shared starting world</h2>
+        </div>
+        <div class="minecraft-seed-controls">
+          <input id="minecraft-seed" type="text" readonly aria-label="Minecraft world seed" placeholder="Generate a seed">
+          <button id="copy-minecraft-seed" class="text-button">Copy seed</button>
+          <button id="generate-minecraft-seed" class="draw-button">Generate random seed</button>
+        </div>
+      </section>
+
+      <section id="minecraft-current-match" class="current-match" aria-live="polite"></section>
+
+      <section class="league-bracket-section">
+        <div class="league-section-heading">
+          <div>
+            <p class="league-kicker">TOURNAMENT</p>
+            <h2>Bracket</h2>
+          </div>
+          <button id="draw-minecraft-bracket" class="draw-button">Draw random bracket</button>
+        </div>
+        <p class="league-muted">Semifinal winners advance to the 1st/2nd match; losers advance to the 3rd/4th match. An unresolved semifinal stays open and does not advance either player.</p>
+        <div id="minecraft-bracket"></div>
+      </section>
+
+      <div class="league-bottom-grid minecraft-bottom-grid">
+        <section>
+          <p class="league-kicker">MATCH RULES</p>
+          <h2>Christmas Ancient</h2>
+          <p class="league-muted">Use the latest vanilla Minecraft. No cheats, commands, or mods except fullbright. Players choose their difficulty. F3, TNT blasting, bed blasting, and dying are allowed.</p>
+          <p class="league-muted">Both players use the same seed. Each gets 10 seconds to plan without moving, then looks down while a spectator counts down 5 seconds.</p>
+          <p class="league-muted">Ancient Debris must spawn naturally and be mined with a diamond pickaxe for its drop. It is commonly found near Y15 in the Nether; diamonds are commonly found near Y-58.</p>
+        </section>
+        <section>
+          <p class="league-kicker">FINAL RESULT</p>
+          <h2>Placements</h2>
+          <p class="league-muted">Event points: 1st 4 · 2nd 3 · 3rd 2 · 4th 1. If a final match cannot be fairly decided, both players receive the lower placement for that match.</p>
+          <div id="minecraft-results" class="league-results"></div>
+        </section>
+      </div>
+      <footer class="site-footer">Byson · Casey · Zulu · Scrib</footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>Prelims | Live Results</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="scoreboard.html">
+        <span class="brand-title">Christmas Games</span>
+        <span class="brand-subtitle">A family tournament</span>
+      </a>
+      <nav>
+        <span class="current-page">Prelims</span>
+        <a href="league-scoreboard.html">League of Legends</a>
+        <a href="darktide-scoreboard.html">Darktide</a>
+        <a href="minecraft-scoreboard.html">Minecraft</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="kicker">PRELIMS <span>/</span> HUMAN BENCHMARK</p>
+        <h1>Preliminary rounds</h1>
+        <p class="intro-copy">Follow the category results and see who takes the prelim point.</p>
+      </section>
+
+      <p id="connection-status" class="connection-status" role="status"></p>
+
+      <section class="scorecard" aria-labelledby="categories-heading">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">CATEGORY RESULTS</p>
+            <h2 id="categories-heading">Human Benchmark</h2>
+          </div>
+          <p class="section-note">One winner per category</p>
+        </div>
+        <div id="category-list" class="category-list"></div>
+      </section>
+
+      <section class="results-grid" aria-label="Prelim standings and result">
+        <div class="tallies">
+          <p class="kicker">PRELIM STANDINGS</p>
+          <h2>Category wins</h2>
+          <div id="category-tally"></div>
+        </div>
+        <div id="prelim-outcome" class="outcome" aria-live="polite"></div>
+      </section>
+
+      <p class="point-note">The prelim winner receives one event point. Category wins are not event points.</p>
+      <footer class="site-footer">Byson · Casey · Zulu · Scrib</footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
